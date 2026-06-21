@@ -1,0 +1,29 @@
+target:
+  name: ubuntu-vm
+  type: linux
+
+thresholds:
+  min_disk_free_percent: 15
+  min_memory_available_mb: 512
+  max_temperature_c: 85
+
+checks:
+  usb: true
+  thermal: true
+
+usb:
+  expected_devices: []
+
+services:
+  - ssh
+
+log_patterns:
+  error:
+    - "error"
+    - "segfault"
+    - "I/O error"
+    - "kernel panic"
+  warning:
+    - "warning"
+    - "fail"
+    - "failed"

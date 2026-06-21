@@ -1,0 +1,40 @@
+target:
+  name: qemu-arm64-guest
+  type: qemu_arm64
+  required_architecture: aarch64
+
+qemu:
+  binary: qemu-system-aarch64
+  require_binary: false
+
+ssh:
+  host: 127.0.0.1
+  user: ubuntu
+  port: 2222
+  identity_file: ""
+  options:
+    BatchMode: "yes"
+    ConnectTimeout: "10"
+
+thresholds:
+  min_disk_free_percent: 15
+  min_memory_available_mb: 512
+  max_temperature_c: 85
+
+checks:
+  usb: false
+  thermal: true
+
+services:
+  - ssh
+
+log_patterns:
+  error:
+    - "error"
+    - "segfault"
+    - "I/O error"
+    - "kernel panic"
+  warning:
+    - "warning"
+    - "fail"
+    - "failed"

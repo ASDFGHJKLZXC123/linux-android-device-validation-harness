@@ -1,0 +1,17 @@
+target:
+  name: windows-host
+  type: windows
+
+windows:
+  shell: powershell
+
+thresholds:
+  min_disk_free_percent: 15
+
+checks:
+  usb: true
+
+usb:
+  expected_devices: []
+
+services: []

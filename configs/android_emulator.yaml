@@ -1,0 +1,21 @@
+target:
+  name: android-emulator
+  type: android
+
+adb:
+  serial: ""
+
+apk:
+  path: ""
+  package: ""
+  activity: ""
+
+logcat_patterns:
+  error:
+    - "FATAL EXCEPTION"
+    - "AndroidRuntime"
+    - "ANR in"
+    - "tombstone"
+  warning:
+    - "System.err"
+    - "crash"

@@ -1,0 +1,43 @@
+target:
+  name: raspberry-pi
+  type: raspberry_pi
+  supported_architectures:
+    - aarch64
+    - armv7l
+
+ssh:
+  host: raspberrypi.local
+  user: pi
+  port: 22
+  identity_file: ""
+  options:
+    BatchMode: "yes"
+    ConnectTimeout: "10"
+
+thresholds:
+  min_disk_free_percent: 15
+  min_memory_available_mb: 256
+  max_temperature_c: 80
+
+checks:
+  usb: true
+  thermal: true
+
+usb:
+  expected_devices: []
+
+services:
+  - ssh
+
+log_patterns:
+  error:
+    - "error"
+    - "segfault"
+    - "I/O error"
+    - "kernel panic"
+    - "under-voltage"
+  warning:
+    - "warning"
+    - "fail"
+    - "failed"
+    - "throttled"
